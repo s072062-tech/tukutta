@@ -11,12 +11,17 @@ type PublicLayoutProps = {
 
 export default function PublicLayout({ children }: PublicLayoutProps) {
   const pathname = usePathname();
+  const isTopPage = pathname === "/";
 
   return (
     <div className="min-h-screen bg-canvas">
       {/* ヘッダー表示、 login と signup で切り替え*/}
-      <PublicHeader showLogin={pathname !== "/login"} showSignup={pathname !== "/signup"} />
-      <main className="px-4 py-16">{children}</main>
+      <PublicHeader
+        showHome={isTopPage}
+        showLogin={pathname !== "/login"}
+        showSignup={pathname !== "/signup"}
+      />
+      <main className={isTopPage ? "" : "px-4 py-16"}>{children}</main>
     </div>
   );
 }
