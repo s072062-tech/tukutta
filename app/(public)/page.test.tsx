@@ -33,12 +33,13 @@ describe("TopPage", () => {
     renderWithProviders(<TopPage />);
 
     expect(
-      screen.getByRole("heading", { name: "作りかけの進捗を、つぶやくように発信しよう。" }),
+      screen.getByRole("heading", { name: "日々のつぶやきが、プロジェクトの歩みになる。" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "まずはホームを見てみる" })).toHaveAttribute(
-      "href",
-      "/home",
-    );
+    const homePreviewLinks = screen.getAllByRole("link", { name: "つくったーを見てみる" });
+    expect(homePreviewLinks.length).toBeGreaterThan(0);
+    for (const link of homePreviewLinks) {
+      expect(link).toHaveAttribute("href", "/home");
+    }
     expect(screen.getByRole("link", { name: "ユーザー登録して始める" })).toHaveAttribute(
       "href",
       "/signup",
