@@ -5,8 +5,8 @@ import { CircleAlert } from "lucide-react";
 
 const BROWSE_ITEMS = [
   {
-    title: "みんなのつぶやきを見る",
-    body: "ホームのタイムラインには、個人開発者たちの今日の進捗がそのまま流れています。気になる投稿はその場で開いて読めます。",
+    title: "つぶやきを見る",
+    body: "タイムラインには、つぶやきや進捗が流れています。気になるユーザーやプロジェクトを探してみよう。",
   },
   {
     title: "プロジェクトを探す",
@@ -23,10 +23,10 @@ export function TopBrowseSection() {
     <section className="border-y border-border bg-surface px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-[1060px]">
         <h2 className="text-[23px] font-extrabold leading-tight text-fg sm:text-[28px]">
-          登録しなくても、まずは見られます
+          まずは見てみよう
         </h2>
         <p className="mt-3 max-w-[640px] text-base text-fg-muted">
-          どんな人が、どんなものを作っているのか。ホームを開けば、そのまま流れています。
+          どんな人が、どんなものを作っているのか。つくったーを触ってみてください。
         </p>
 
         <div className="mt-9 grid gap-5 lg:grid-cols-3">
@@ -40,7 +40,7 @@ export function TopBrowseSection() {
 
         <div className="mt-8 flex items-start gap-2.5 rounded-[14px] bg-accent-soft px-5 py-4 text-sm leading-6 text-accent-fg">
           <CircleAlert className="mt-0.5 h-[18px] w-[18px] shrink-0" aria-hidden />
-          <p>スタンプやコメントで反応したり、自分の進捗を発信したりするにはユーザー登録が必要です。</p>
+          <p>スタンプやコメントで反応したり、つぶやきを投稿したりするにはユーザー登録が必要です。</p>
         </div>
       </div>
     </section>

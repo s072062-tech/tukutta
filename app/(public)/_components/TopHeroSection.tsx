@@ -20,7 +20,7 @@ function HeroActions() {
         href="/home"
         className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-accent px-7 text-base font-bold text-white transition-colors hover:bg-accent-hover"
       >
-        まずはホームを見てみる
+        つくったーを見てみる
       </Link>
       <Link
         href="/signup"
@@ -118,10 +118,7 @@ function FeedPanel() {
   return (
     <div className="overflow-hidden rounded-[18px] border border-border bg-surface shadow-[0_12px_32px_rgba(28,43,46,0.08)]">
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3 pt-4">
-        <h2 className="text-[15px] font-extrabold text-fg">ホームのつぶやき</h2>
-        <span className="ml-auto rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-fg">
-          登録なしで閲覧できます
-        </span>
+        <h2 className="text-[15px] font-extrabold text-fg">今のつぶやき</h2>
       </div>
       <FeedBody />
 
@@ -141,19 +138,18 @@ export function TopHeroSection() {
     <section className="px-5 py-14 sm:px-6 sm:py-16">
       <div className="mx-auto grid max-w-[1060px] items-center gap-9 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h1 className="mb-5 text-[30px] font-extrabold leading-[1.35] text-fg sm:text-[40px]">
-            作りかけの進捗を、
-            <br />
-            つぶやくように発信しよう。
+          <h1 className="mb-5 text-[28px] font-extrabold leading-[1.35] tracking-tight text-fg sm:text-[36px]">
+            <span className="block whitespace-nowrap">日々のつぶやきが、</span>
+            <span className="block whitespace-nowrap">プロジェクトの歩みになる。</span>
           </h1>
           <p className="mb-7 text-base leading-7 text-fg-muted">
-            つくったーは、個人開発者がプロジェクトの進捗をつぶやいて、気軽に発信できるサービスです。完成してから発表するのではなく、今日進んだ分を一言。それだけで、誰かが見てくれます。
+            つくったーは、個人開発者がプロジェクトを登録して気軽に発信できるサービスです。プロジェクトの進捗や個人開発者として考えていることを、つぶやいてみましょう。興味を持ってくれる誰かに届くかもしれません。
           </p>
           <HeroActions />
-          <p className="flex items-start gap-1.5 text-[13px] text-fg-muted">
+          {/* <p className="flex items-start gap-1.5 text-[13px] text-fg-muted">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
             <span>ホームのつぶやきとプロジェクトは、登録しなくても見られます</span>
-          </p>
+          </p> */}
         </div>
         <FeedPanel />
       </div>

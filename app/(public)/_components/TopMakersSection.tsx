@@ -14,7 +14,7 @@ const MAKER_CARDS: MakerCard[] = [
   {
     icon: MessageCircle,
     title: "気軽につぶやける",
-    body: "ブログ記事のような立派な報告はいりません。タスクをひとつ終えたら、そのまま一言つぶやくだけで進捗の発信になります。",
+    body: "ブログ記事のような立派な報告はいりません。小さなタスクをひとつ終えたら、そのまま一言つぶやくだけで進捗の発信になります。",
   },
   {
     icon: TrendingUp,
@@ -24,7 +24,7 @@ const MAKER_CARDS: MakerCard[] = [
   {
     icon: Users,
     title: "同じ作り手と出会える",
-    body: "作っている人同士が集まる場所だから、フォローし合ったり、互いのプロジェクトをお気に入りにしたりして、ゆるくつながれます。",
+    body: "作っている人同士が集まる場所だから。フォローやお気に入りで、ゆるくつながれます。ひとりで作るより、みんなが作っているのを見ながらモチベーションが続きます。",
   },
 ];
 
@@ -33,10 +33,10 @@ export function TopMakersSection() {
     <section className="px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-[1060px]">
         <h2 className="text-[23px] font-extrabold leading-tight text-fg sm:text-[28px]">
-          何か作っているものがある人へ
+          作りたいものがある人へ
         </h2>
         <p className="mt-3 max-w-[640px] text-base text-fg-muted">
-          アプリでも、ゲームでも、作りかけのままで大丈夫です。つくったーは「発表の場」ではなく「進捗をつぶやく場」です。
+          アプリでもゲームでも、発信しながら作っていきましょう。
         </p>
 
         <div className="mt-9 grid gap-5 lg:grid-cols-3">

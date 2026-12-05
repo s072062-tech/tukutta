@@ -41,7 +41,7 @@ export function PublicHeader({ showLogin, showSignup, showHome = false }: Public
               href="/home"
               className="inline-flex min-h-10 items-center px-2 text-sm font-bold text-accent"
             >
-              ホームを見る
+              ホームへ
             </Link>
           ) : null}
         {showLogin ? (
