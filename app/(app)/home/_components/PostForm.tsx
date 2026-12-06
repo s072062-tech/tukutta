@@ -13,6 +13,7 @@ import {
 } from "@/app/(app)/_components/ProgressSelectFields";
 import { useMyProjects } from "@/app/(app)/_hooks/useMyProjects";
 import { revalidatePostLists } from "@/app/(app)/home/_hooks/usePostList";
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { Button } from "@/app/_components/common/Button";
 import { ErrorMessage } from "@/app/_components/common/ErrorMessage";
 import { FormField } from "@/app/_components/common/FormField";
@@ -66,6 +67,7 @@ export function PostForm() {
   const router = useRouter();
   const { status, me, mutate: mutateAuth } = useAuth();
   const { ensureLoggedIn } = useLoginGuard();
+  const { promptAuth } = useAuthPrompt();
   const { mutate: mutateGlobal } = useSWRConfig();
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -177,11 +179,11 @@ export function PostForm() {
       }
       if (error.status === 401) {
         await mutateAuth();
-        router.push("/login");
+        promptAuth("guest");
         return;
       }
       if (error.status === 403 && error.code === "PROFILE_REQUIRED") {
-        router.push("/signup?step=profile");
+        promptAuth("noProfile");
         return;
       }
       setFormError(

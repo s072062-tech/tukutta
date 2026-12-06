@@ -1,4 +1,5 @@
 // コンポーネントテスト用の SWR 付きレンダーヘルパー
+import { AuthPromptProvider } from "@/app/_components/common/AuthPromptProvider";
 import { render, type RenderOptions } from "@testing-library/react";
 import type { ReactElement, ReactNode } from "react";
 import { SWRConfig } from "swr";
@@ -10,7 +11,7 @@ type ProvidersProps = {
 function Providers({ children }: ProvidersProps) {
   return (
     <SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>
-      {children}
+      <AuthPromptProvider>{children}</AuthPromptProvider>
     </SWRConfig>
   );
 }

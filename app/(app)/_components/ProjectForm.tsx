@@ -1,6 +1,7 @@
 // プロジェクトの登録・編集で共有する名前と概要の入力フォーム
 "use client";
 
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { Button } from "@/app/_components/common/Button";
 import { FormField } from "@/app/_components/common/FormField";
 import { TextArea } from "@/app/_components/common/TextArea";
@@ -13,7 +14,6 @@ import {
   type ProjectFormValues,
 } from "@/lib/validations/project";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useForm, type UseFormSetError } from "react-hook-form";
@@ -59,8 +59,8 @@ export function ProjectForm({
   onSubmit,
   footer,
 }: ProjectFormProps) {
-  const router = useRouter();
   const { mutate: mutateAuth } = useAuth();
+  const { promptAuth } = useAuthPrompt();
   const [formError, setFormError] = useState<string | null>(null);
   const {
     register,
@@ -91,15 +91,15 @@ export function ProjectForm({
         setFormError(error.message);
         return;
       }
-      // 再認証してログインへ
+      // 再認証して認証誘導ダイアログを出す
       if (error.status === 401) {
         await mutateAuth();
-        router.push("/login");
+        promptAuth("guest");
         return;
       }
-      // プロフィール未設定の 403 はsignupへ
+      // プロフィール未設定の 403 は登録誘導ダイアログを出す
       if (error.status === 403 && error.code === "PROFILE_REQUIRED") {
-        router.push("/signup?step=profile");
+        promptAuth("noProfile");
         return;
       }
       setFormError(error.message);

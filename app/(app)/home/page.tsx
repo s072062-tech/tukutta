@@ -4,6 +4,7 @@
 import { PostForm } from "@/app/(app)/home/_components/PostForm";
 import { PostSearchBox } from "@/app/(app)/home/_components/PostSearchBox";
 import { Timeline } from "@/app/(app)/home/_components/Timeline";
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { LoadingState } from "@/app/_components/common/LoadingState";
 import { useAuth } from "@/app/_hooks/useAuth";
 import type { PostListTab } from "@/lib/validations/post";
@@ -41,11 +42,13 @@ function HomeContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { status } = useAuth();
+  const { promptAuth } = useAuthPrompt();
 
   const tab = resolveTab(searchParams.get("tab"));
   const qRaw = searchParams.get("q");
   const q = qRaw && qRaw.trim() ? qRaw.trim() : null;
 
+  // 要ログインタブの直開きはページを離れず、新着へ戻して認証ダイアログを出す
   useEffect(() => {
     if (status === "loading") {
       return;
@@ -54,13 +57,15 @@ function HomeContent() {
       return;
     }
     if (status === "guest") {
-      router.replace("/login");
+      promptAuth("guest");
+      router.replace(buildHomePath("latest", q), { scroll: false });
       return;
     }
     if (status === "noProfile") {
-      router.replace("/signup?step=profile");
+      promptAuth("noProfile");
+      router.replace(buildHomePath("latest", q), { scroll: false });
     }
-  }, [status, tab, router]);
+  }, [status, tab, q, router, promptAuth]);
 
   // タブ変更をURLに反映する
   const handleTabChange = (nextTab: PostListTab) => {

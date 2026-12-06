@@ -61,7 +61,7 @@ test.describe("user-profile", () => {
     await expect(page.getByRole("button", { name: "ミュート" })).toBeVisible();
   });
 
-  test("guest でフォローを押すと /login へ送る", async ({ page }) => {
+  test("guest でフォローを押すと認証誘導ダイアログを出す", async ({ page }) => {
     await mockUserSelf(page, "guest");
     await mockUserProfile(page, {
       userId: "otheruser",
@@ -72,7 +72,15 @@ test.describe("user-profile", () => {
     await mockUserPosts(page, "otheruser", []);
     await gotoApp(page, "/users/otheruser");
     await page.getByRole("button", { name: "フォロー" }).click();
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/users\/otheruser$/);
+    const dialog = page.getByRole("dialog");
+    await expect(
+      dialog.getByText("この操作にはユーザー登録とログインが必要です。"),
+    ).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "ログイン" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
   });
 
   test("プロジェクト名空送信では POST しない", async ({ page }) => {

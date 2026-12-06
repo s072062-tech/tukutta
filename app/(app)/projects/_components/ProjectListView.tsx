@@ -6,6 +6,7 @@ import { ErrorMessage } from "@/app/_components/common/ErrorMessage";
 import { LoadMoreButton } from "@/app/_components/common/LoadMoreButton";
 import { LoadingState } from "@/app/_components/common/LoadingState";
 import { ProjectCard } from "@/app/_components/common/ProjectCard";
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { Tabs } from "@/app/_components/common/Tabs";
 import { useAuth } from "@/app/_hooks/useAuth";
 import { ApiClientError } from "@/lib/apiClient";
@@ -50,6 +51,7 @@ export function ProjectListView() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { status, mutate: mutateAuth } = useAuth();
+  const { promptAuth } = useAuthPrompt();
 
   const tab = resolveTab(searchParams.get("tab"));
   const q = searchParams.get("q") ?? "";
@@ -59,6 +61,7 @@ export function ProjectListView() {
     setKeyword(q);
   }, [q]);
 
+  // フォロータブの直開きはページを離れず、全ユーザーへ戻して認証ダイアログを出す
   useEffect(() => {
     if (status === "loading") {
       return;
@@ -67,13 +70,15 @@ export function ProjectListView() {
       return;
     }
     if (status === "guest") {
-      router.replace("/login");
+      promptAuth("guest");
+      router.replace(buildProjectsPath("all", q), { scroll: false });
       return;
     }
     if (status === "noProfile") {
-      router.replace("/signup?step=profile");
+      promptAuth("noProfile");
+      router.replace(buildProjectsPath("all", q), { scroll: false });
     }
-  }, [status, tab, router]);
+  }, [status, tab, q, router, promptAuth]);
 
   const {
     projects,
@@ -92,23 +97,29 @@ export function ProjectListView() {
     }
     if (error.status === 401) {
       void mutateAuth().then(() => {
-        router.replace("/login");
+        promptAuth("guest");
+        if (tab === "following") {
+          router.replace(buildProjectsPath("all", q), { scroll: false });
+        }
       });
       return;
     }
     if (error.status === 403 && error.code === "PROFILE_REQUIRED") {
-      router.replace("/signup?step=profile");
+      promptAuth("noProfile");
+      if (tab === "following") {
+        router.replace(buildProjectsPath("all", q), { scroll: false });
+      }
     }
-  }, [error, mutateAuth, router]);
+  }, [error, mutateAuth, promptAuth, tab, q, router]);
 
   const handleTabChange = (key: string) => {
     if (key === "following") {
       if (status === "guest") {
-        router.replace("/login");
+        promptAuth("guest");
         return;
       }
       if (status === "noProfile") {
-        router.replace("/signup?step=profile");
+        promptAuth("noProfile");
         return;
       }
       if (status !== "ready") {
