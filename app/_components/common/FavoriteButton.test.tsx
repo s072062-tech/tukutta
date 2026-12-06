@@ -41,19 +41,37 @@ describe("FavoriteButton", () => {
     apiPost.mockReset();
   });
 
-  it("guest のクリックで /login へ送る", () => {
+  it("guest のクリックで認証誘導ダイアログを出す", () => {
     setAuthState("guest");
     renderWithProviders(<FavoriteButton postId={1} isFavorited={false} />);
     fireEvent.click(screen.getByRole("button", { name: "お気に入り" }));
-    expect(mockRouter.push).toHaveBeenCalledWith("/login");
+    expect(
+      screen.getByText("この操作にはユーザー登録とログインが必要です。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ログイン" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    expect(screen.getByRole("link", { name: "ユーザー登録" })).toHaveAttribute(
+      "href",
+      "/signup",
+    );
+    expect(mockRouter.push).not.toHaveBeenCalled();
     expect(apiPost).not.toHaveBeenCalled();
   });
 
-  it("noProfile のクリックで signup step=profile へ送る", () => {
+  it("noProfile のクリックでプロフィール登録ダイアログを出す", () => {
     setAuthState("noProfile");
     renderWithProviders(<FavoriteButton postId={1} isFavorited={false} />);
     fireEvent.click(screen.getByRole("button", { name: "お気に入り" }));
-    expect(mockRouter.push).toHaveBeenCalledWith("/signup?step=profile");
+    expect(
+      screen.getByText("プロフィール登録を完了してください。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "登録を続ける" })).toHaveAttribute(
+      "href",
+      "/signup?step=profile",
+    );
+    expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
   it("通信失敗時はハートを戻しエラーを出す", async () => {

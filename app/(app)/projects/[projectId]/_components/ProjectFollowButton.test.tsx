@@ -23,13 +23,20 @@ describe("ProjectFollowButton", () => {
     resetAuthMocks();
   });
 
-  it("ゲストがフォローを押すと login へ進む", () => {
+  it("ゲストがフォローを押すと認証誘導ダイアログを出す", () => {
     setAuthState("guest", null);
     renderWithProviders(
       <ProjectFollowButton projectId={10} isFollowing={false} onChange={vi.fn()} />,
     );
     fireEvent.click(screen.getByRole("button", { name: "フォロー" }));
-    expect(mockRouter.push).toHaveBeenCalledWith("/login");
+    expect(
+      screen.getByText("この操作にはユーザー登録とログインが必要です。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ログイン" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
   it("フォロー中なら文言がフォロー中になる", () => {

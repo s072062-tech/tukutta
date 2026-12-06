@@ -6,11 +6,11 @@ import { ErrorMessage } from "@/app/_components/common/ErrorMessage";
 import { LoadingState } from "@/app/_components/common/LoadingState";
 import { PostCardList } from "@/app/_components/common/PostCardList";
 import { Tabs } from "@/app/_components/common/Tabs";
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { useAuth } from "@/app/_hooks/useAuth";
 import { useLoginGuard } from "@/app/_hooks/useLoginGuard";
 import { ApiClientError } from "@/lib/apiClient";
 import type { PostListTab } from "@/lib/validations/post";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const TAB_ITEMS = [
@@ -50,9 +50,9 @@ function isAuthRequiredTab(key: string): key is "following" | "favorites" {
 
 // タブ切替と投稿一覧・空／読込／エラーを表示する
 export function Timeline({ tab, q, onTabChange }: TimelineProps) {
-  const router = useRouter();
   const { status, mutate: mutateAuth } = useAuth();
   const { ensureLoggedIn } = useLoginGuard();
+  const { promptAuth } = useAuthPrompt();
   const {
     posts,
     hasMore,
@@ -64,20 +64,27 @@ export function Timeline({ tab, q, onTabChange }: TimelineProps) {
     updateFavorite,
   } = usePostList({ tab, q, status });
 
+  // 要ログイン一覧の 401/403 はページを離れず、ダイアログを出して新着へ戻す
   useEffect(() => {
     if (!error) {
       return;
     }
     if (error.status === 401) {
       void mutateAuth().then(() => {
-        router.replace("/login");
+        promptAuth("guest");
+        if (isAuthRequiredTab(tab)) {
+          onTabChange("latest");
+        }
       });
       return;
     }
     if (error.status === 403 && error.code === "PROFILE_REQUIRED") {
-      router.replace("/signup?step=profile");
+      promptAuth("noProfile");
+      if (isAuthRequiredTab(tab)) {
+        onTabChange("latest");
+      }
     }
-  }, [error, mutateAuth, router]);
+  }, [error, mutateAuth, promptAuth, tab, onTabChange]);
 
   const showAuthRedirect =
     isAuthRequiredTab(tab) &&

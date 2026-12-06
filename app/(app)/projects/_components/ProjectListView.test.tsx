@@ -95,12 +95,15 @@ describe("ProjectListView", () => {
     expect(screen.getByText("カピバラ農業")).toBeInTheDocument();
   });
 
-  it("guest がフォロータブを押すと /login へ replace する", () => {
+  it("guest がフォロータブを押すと認証誘導ダイアログを出す", () => {
     setAuthState("guest", null);
     mockList({ total: 1, projects: [sampleProject] });
     renderWithProviders(<ProjectListView />);
     fireEvent.click(screen.getByRole("tab", { name: "フォロー" }));
-    expect(mockRouter.replace).toHaveBeenCalledWith("/login");
+    expect(
+      screen.getByText("この操作にはユーザー登録とログインが必要です。"),
+    ).toBeInTheDocument();
+    expect(mockRouter.replace).not.toHaveBeenCalledWith("/login");
     expect(mockRouter.replace).not.toHaveBeenCalledWith(
       expect.stringContaining("tab=following"),
       expect.anything(),

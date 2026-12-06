@@ -39,11 +39,18 @@ describe("MuteButton", () => {
     apiPost.mockReset();
   });
 
-  it("guest のクリックで /login へ送る", () => {
+  it("guest のクリックで認証誘導ダイアログを出す", () => {
     setAuthState("guest");
     renderWithProviders(<MuteButton userId="other" isMuted={false} />);
     fireEvent.click(screen.getByRole("button", { name: "ミュート" }));
-    expect(mockRouter.push).toHaveBeenCalledWith("/login");
+    expect(
+      screen.getByText("この操作にはユーザー登録とログインが必要です。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ログイン" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    expect(mockRouter.push).not.toHaveBeenCalled();
     expect(apiPost).not.toHaveBeenCalled();
   });
 });

@@ -5,13 +5,13 @@ import type {
   CreateCommentRequest,
   CreateCommentResponse,
 } from "@/app/api/posts/[postId]/comments/route";
+import { useAuthPrompt } from "@/app/_components/common/AuthPromptProvider";
 import { Button } from "@/app/_components/common/Button";
 import { TextArea } from "@/app/_components/common/TextArea";
 import { useLoginGuard } from "@/app/_hooks/useLoginGuard";
 import { ApiClientError, apiPost } from "@/lib/apiClient";
 import { createCommentSchema } from "@/lib/validations/comment";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
@@ -37,8 +37,8 @@ export function CommentForm({
   onCancel,
   onSuccess,
 }: CommentFormProps) {
-  const router = useRouter();
   const { ensureLoggedIn } = useLoginGuard();
+  const { promptAuth } = useAuthPrompt();
   const [formError, setFormError] = useState<string | null>(null);
 
   const {
@@ -72,11 +72,11 @@ export function CommentForm({
     } catch (error) {
       if (error instanceof ApiClientError) {
         if (error.status === 401) {
-          router.push("/login");
+          promptAuth("guest");
           return;
         }
         if (error.status === 403 && error.code === "PROFILE_REQUIRED") {
-          router.push("/signup?step=profile");
+          promptAuth("noProfile");
           return;
         }
         if (error.status === 422) {
